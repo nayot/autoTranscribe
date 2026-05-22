@@ -1,0 +1,12 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+*.md
+!CLAUDE.md
+!README.md
+*.mp3
+*.m4a
+*.wav
+*.flac
+*.ogg
