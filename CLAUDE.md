@@ -43,3 +43,7 @@ The `cost_per_min_usd` values in `MODELS` are derived assuming Gemini's ~32 audi
 ## Prompts
 
 `TRANSCRIBE_PROMPT` and `SUMMARY_PROMPT` are module-level constants. The transcription prompt commits the model to: original-language fidelity (no translation of Thai↔English), `**Speaker N**` labels, `[MM:SS]` timestamps per turn or ~30s, verbatim output. Changing speaker label format or timestamp format means the consuming code (`shift_timestamps`) may also need updating.
+
+## MCP server sibling
+
+`mcp_server.py` is a stdio MCP server that reuses the pipeline functions from `transcribe.py` (everything from `inspect_audio` through `summarize`). It is intended to be spawned as a subprocess by an MCP-capable agent (e.g. Hermes). When extending the pipeline, prefer touching shared helpers in `transcribe.py` so both entry points pick up the change. **Do not import the CLI-only functions** `select_model`, `confirm`, `print_audio_info`, or `main` into the server — they are stdin/stdout-coupled and will corrupt the MCP JSON-RPC stream. The smoke test at `scripts/test_mcp_client.py` exercises the server end-to-end.
