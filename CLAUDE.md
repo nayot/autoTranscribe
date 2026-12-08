@@ -12,7 +12,7 @@ The script uses PEP 723 inline script metadata — `uv` resolves dependencies au
 
 ```bash
 uv run transcribe.py path/to/audio.m4a            # interactive: shows file info + model menu
-uv run transcribe.py audio.wav --model google/gemini-2.5-pro --yes   # non-interactive
+uv run transcribe.py audio.wav --model google/gemini-3.1-pro-preview --yes   # non-interactive
 uv run transcribe.py audio.mp3 -o out.md --no-summary
 ```
 

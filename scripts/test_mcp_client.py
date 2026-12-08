@@ -63,7 +63,7 @@ async def main() -> int:
                 arguments={
                     "audio_base64": audio_b64,
                     "filename": audio_path.name,
-                    "model_id": "google/gemini-2.5-flash-lite",
+                    "model_id": "google/gemini-3.5-flash-lite",
                     "include_summary": False,
                 },
             )

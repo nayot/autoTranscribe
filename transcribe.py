@@ -11,7 +11,7 @@ autoTranscribe — transcribe audio to Markdown via OpenRouter.
 
 Usage:
     uv run transcribe.py path/to/audio.m4a
-    uv run transcribe.py audio.wav --model google/gemini-2.5-pro --yes
+    uv run transcribe.py audio.wav --model google/gemini-3.1-pro-preview --yes
     uv run transcribe.py audio.mp3 -o out.md --no-summary
 
 Requires OPENROUTER_API_KEY in environment or .env file.
@@ -39,40 +39,42 @@ load_dotenv()
 #     ~32 tokens/sec of audio = 1,920 tokens/min)
 #   - ~200 output tokens/min for a typical transcript (~150 words/min speech)
 # Real costs vary ±50% depending on speech density, silence, and routing.
+# Prices and IDs as listed by https://openrouter.ai/api/v1/models on 08.12.2026;
+# OpenRouter retires models (gemini-2.5-flash went 404), so re-check when a call fails.
 
 MODELS = [
     {
-        "id": "google/gemini-2.5-flash-lite",
-        "label": "Gemini 2.5 Flash Lite",
+        "id": "google/gemini-3.5-flash-lite",
+        "label": "Gemini 3.5 Flash Lite",
         "precision": "Good for clean recordings; weaker on Thai accents & overlap",
-        "cost_per_min_usd": 0.0003,
+        "cost_per_min_usd": 0.0011,
     },
     {
-        "id": "google/gemini-2.5-flash",
-        "label": "Gemini 2.5 Flash  (recommended)",
+        "id": "google/gemini-3.8-flash",
+        "label": "Gemini 3.8 Flash  (recommended)",
         "precision": "Strong Thai + English, decent speaker labels, fast",
-        "cost_per_min_usd": 0.0012,
+        "cost_per_min_usd": 0.0024,
     },
     {
-        "id": "google/gemini-2.5-pro",
-        "label": "Gemini 2.5 Pro",
-        "precision": "Highest precision; best for noisy audio or jargon; ~4× cost",
-        "cost_per_min_usd": 0.0048,
+        "id": "google/gemini-3.1-pro-preview",
+        "label": "Gemini 3.1 Pro (preview)",
+        "precision": "Highest precision; best for noisy audio or jargon; ~3× cost",
+        "cost_per_min_usd": 0.0062,
     },
     {
-        "id": "openai/gpt-4o-mini-audio-preview",
-        "label": "GPT-4o mini audio",
+        "id": "openai/gpt-audio-mini",
+        "label": "GPT audio mini",
         "precision": "Good English; Thai support noticeably weaker than Gemini",
-        "cost_per_min_usd": 0.015,
+        "cost_per_min_usd": 0.0017,
     },
     {
-        "id": "openai/gpt-4o-audio-preview",
-        "label": "GPT-4o audio",
+        "id": "openai/gpt-audio",
+        "label": "GPT audio",
         "precision": "Premium English; not recommended for Thai-heavy content",
-        "cost_per_min_usd": 0.10,
+        "cost_per_min_usd": 0.063,
     },
 ]
-DEFAULT_MODEL_INDEX = 1  # Gemini 2.5 Flash
+DEFAULT_MODEL_INDEX = 1  # Gemini 3.8 Flash
 
 DEFAULT_CHUNK_SECONDS = 900       # 15 min per chunk when splitting
 SINGLE_CALL_MAX_SECONDS = 1200    # transcribe in one call if <= 20 min

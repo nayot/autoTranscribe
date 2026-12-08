@@ -48,7 +48,7 @@ The transcript is written next to the source file as `<name>.md` (override with 
 Skip the menu and confirmation — useful for batch jobs:
 
 ```bash
-uv run transcribe.py recording.m4a --model google/gemini-2.5-flash --yes
+uv run transcribe.py recording.m4a --model google/gemini-3.8-flash --yes
 ```
 
 ### All options
@@ -68,11 +68,14 @@ The interactive menu offers these by default (cost shown is **per minute of audi
 
 | Model | Precision | ~Cost / min |
 |---|---|---|
-| `google/gemini-2.5-flash-lite` | Good for clean recordings; weaker on Thai accents & overlap | $0.0003 |
-| **`google/gemini-2.5-flash`** *(default)* | Strong Thai + English, decent speaker labels, fast | $0.0012 |
-| `google/gemini-2.5-pro` | Highest precision; best for noisy audio or jargon | $0.0048 |
-| `openai/gpt-4o-mini-audio-preview` | Good English; Thai noticeably weaker than Gemini | $0.015 |
-| `openai/gpt-4o-audio-preview` | Premium English; not recommended for Thai-heavy content | $0.10 |
+| `google/gemini-3.5-flash-lite` | Good for clean recordings; weaker on Thai accents & overlap | $0.0011 |
+| **`google/gemini-3.8-flash`** *(default)* | Strong Thai + English, decent speaker labels, fast | $0.0024 |
+| `google/gemini-3.1-pro-preview` | Highest precision; best for noisy audio or jargon | $0.0062 |
+| `openai/gpt-audio-mini` | Good English; Thai noticeably weaker than Gemini | $0.0017 |
+| `openai/gpt-audio` | Premium English; not recommended for Thai-heavy content | $0.063 |
+
+Prices from OpenRouter's model list on 08.12.2026. OpenRouter retires models; if a call fails with a 404, list the
+current audio-capable models at https://openrouter.ai/api/v1/models and update `MODELS` in `transcribe.py`.
 
 Picking option `6` in the menu lets you type any OpenRouter model ID, but the model must support `input_audio` content — most don't.
 
@@ -114,7 +117,7 @@ Brief 2–3 sentence overview of what was discussed…
 
 ---
 
-*Transcribed with `google/gemini-2.5-flash` via OpenRouter. Source: `meeting-2026-05-22.m4a` (0:47:12).*
+*Transcribed with `google/gemini-3.8-flash` via OpenRouter. Source: `meeting-2026-05-22.m4a` (0:47:12).*
 ```
 
 ## Troubleshooting
@@ -153,7 +156,7 @@ The `env` block is the recommended place to supply the API key — it's injected
 |---|---|---|---|
 | `audio_base64` | string | — | Base64-encoded audio bytes |
 | `filename` | string | — | e.g. `"meeting.m4a"`; suffix is used for the demuxer |
-| `model_id` | string | `google/gemini-2.5-flash` | OpenRouter audio-capable model |
+| `model_id` | string | `google/gemini-3.8-flash` | OpenRouter audio-capable model |
 | `chunk_seconds` | int | `900` | Chunk length for audio > 20 min |
 | `include_summary` | bool | `true` | Generate a summary block |
 
@@ -165,7 +168,7 @@ Response:
 {
   "transcript_markdown": "...",
   "summary_markdown": "..." ,
-  "model_id": "google/gemini-2.5-flash",
+  "model_id": "google/gemini-3.8-flash",
   "model_label": "Gemini 2.5 Flash",
   "duration_seconds": 3527.4,
   "duration_formatted": "58:47",

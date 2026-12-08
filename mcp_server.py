@@ -84,7 +84,7 @@ def _make_client() -> OpenAI:
 async def transcribe_audio(
     audio_base64: str,
     filename: str,
-    model_id: str = "google/gemini-2.5-flash",
+    model_id: str = "google/gemini-3.8-flash",
     chunk_seconds: int = DEFAULT_CHUNK_SECONDS,
     include_summary: bool = True,
     ctx: Context | None = None,
